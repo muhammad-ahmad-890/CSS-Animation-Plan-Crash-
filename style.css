@@ -1,0 +1,347 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(to top,#d9f3ff 0%, #ffffff 70%);
+    font-family:Arial,sans-serif;
+    position:relative;
+}
+
+/* Sky clouds */
+
+.cloud{
+    position:absolute;
+    background:#fff;
+    border-radius:50px;
+    opacity:.8;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+}
+
+.cloud1{
+    width:140px;
+    height:50px;
+    top:80px;
+    left:8%;
+}
+
+.cloud1::before{
+    width:60px;
+    height:60px;
+    top:-25px;
+    left:20px;
+}
+
+.cloud1::after{
+    width:70px;
+    height:70px;
+    top:-30px;
+    right:15px;
+}
+
+.cloud2{
+    width:170px;
+    height:55px;
+    top:120px;
+    right:10%;
+}
+
+.cloud2::before{
+    width:70px;
+    height:70px;
+    top:-30px;
+    left:25px;
+}
+
+.cloud2::after{
+    width:75px;
+    height:75px;
+    top:-35px;
+    right:20px;
+}
+
+/* Runway */
+
+.runway{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:170px;
+    background:#3b3b3b;
+    border-top:8px solid #1f1f1f;
+}
+
+.runway::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:0;
+    width:100%;
+    height:8px;
+    transform:translateY(-50%);
+    background:repeating-linear-gradient(
+        to right,
+        #fff 0 70px,
+        transparent 70px 130px
+    );
+}
+
+/* Corner building for crash */
+
+.tower{
+    position:absolute;
+    right:40px;
+    bottom:170px;
+    width:90px;
+    height:260px;
+    background:#6b7280;
+    border-radius:8px 8px 0 0;
+}
+
+.tower::before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    background:repeating-linear-gradient(
+        to bottom,
+        #9ca3af 0 12px,
+        transparent 12px 24px
+    );
+    opacity:.6;
+}
+
+/* Plane */
+
+.plane{
+    position:absolute;
+    width:220px;
+    height:90px;
+    left:-250px;
+    bottom:140px;
+    animation:flight 11s linear infinite;
+    z-index:5;
+}
+
+/* Body */
+
+.fuselage{
+    position:absolute;
+    width:150px;
+    height:38px;
+    background:#e8edf5;
+    border:2px solid #b9c4d3;
+    border-radius:50px;
+    top:20px;
+    left:30px;
+}
+
+.fuselage::after{
+    content:"";
+    position:absolute;
+    right:-28px;
+    top:-2px;
+    width:45px;
+    height:40px;
+    background:#e8edf5;
+    border:2px solid #b9c4d3;
+    border-left:none;
+    border-radius:0 50px 50px 0;
+}
+
+/* Windows */
+
+.windows{
+    position:absolute;
+    top:31px;
+    left:65px;
+    display:flex;
+    gap:8px;
+}
+
+.windows span{
+    width:8px;
+    height:8px;
+    background:#2d3748;
+    border-radius:50%;
+}
+
+/* Wings */
+
+.wing-main{
+    position:absolute;
+    width:90px;
+    height:18px;
+    background:#cfd8e3;
+    top:48px;
+    left:70px;
+    transform:rotate(18deg);
+    border-radius:10px;
+}
+
+.wing-top{
+    position:absolute;
+    width:65px;
+    height:14px;
+    background:#cfd8e3;
+    top:8px;
+    left:82px;
+    transform:rotate(-18deg);
+    border-radius:10px;
+}
+
+/* Tail */
+
+.tail{
+    position:absolute;
+    width:24px;
+    height:35px;
+    background:#cfd8e3;
+    top:0;
+    left:28px;
+    transform:skew(-15deg);
+    border-radius:4px;
+}
+
+/* Wheels */
+
+.wheel{
+    position:absolute;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#111;
+    border:4px solid #8b8b8b;
+    bottom:8px;
+    animation:spin .35s linear infinite;
+}
+
+.w1{ left:78px; }
+.w2{ left:128px; }
+
+.title{
+    position:absolute;
+    top:25px;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    color:#1f2937;
+}
+
+/* Flight animation:
+1 run on runway
+2 takeoff
+3 touch tower in top-right corner
+4 fall down
+5 disappear
+6 restart
+*/
+
+@keyframes flight{
+
+    0%{
+        left:-250px;
+        bottom:140px;
+        transform:rotate(0deg);
+        opacity:1;
+    }
+
+    30%{
+        left:30%;
+        bottom:140px;
+        transform:rotate(0deg);
+        opacity:1;
+    }
+
+    48%{
+        left:52%;
+        bottom:210px;
+        transform:rotate(-10deg);
+        opacity:1;
+    }
+
+    63%{
+        left:68%;
+        bottom:330px;
+        transform:rotate(-18deg);
+        opacity:1;
+    }
+
+    /* corner touch crash */
+
+    76%{
+        left:82%;
+        bottom:430px;
+        transform:rotate(-8deg);
+        opacity:1;
+    }
+
+    82%{
+        left:87%;
+        bottom:390px;
+        transform:rotate(85deg);
+        opacity:1;
+    }
+
+    /* falling down */
+
+    90%{
+        left:90%;
+        bottom:140px;
+        transform:rotate(150deg);
+        opacity:1;
+    }
+
+    96%{
+        left:92%;
+        bottom:-120px;
+        transform:rotate(220deg);
+        opacity:0;
+    }
+
+    100%{
+        left:-250px;
+        bottom:140px;
+        transform:rotate(0deg);
+        opacity:0;
+    }
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:20px;
+    }
+
+    .plane{
+        transform:scale(.8);
+        transform-origin:left center;
+    }
+
+    .tower{
+        width:70px;
+        height:200px;
+    }
+}
